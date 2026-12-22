@@ -58,11 +58,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
       items.forEach(function (item) {
         const cats = (item.getAttribute('data-categories') || '').split(' ');
-        if (filter === 'all' || cats.includes(filter)) {
-          item.classList.remove('d-none');
+        const match = filter === 'all' || cats.includes(filter);
+        if (match) {
+          item.classList.remove('d-none', 'filter-hidden');
           item.classList.add('d-flex');
+          requestAnimationFrame(function () {
+            item.classList.add('filter-shown');
+          });
         } else {
-          item.classList.add('d-none');
+          item.classList.remove('filter-shown');
+          item.classList.add('d-none', 'filter-hidden');
           item.classList.remove('d-flex');
         }
       });

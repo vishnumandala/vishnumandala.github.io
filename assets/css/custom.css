@@ -1647,3 +1647,97 @@ body.fade-out {
   white-space: nowrap;
   font-size: 0.73rem;
 }
+
+
+/* ==========================================================================
+   Unified Typography, Pixel-Exact Grid Alignment, Centered Glow & Motion
+   ========================================================================== */
+
+/* One cohesive font family everywhere (headings, body, buttons, nav) */
+body,
+h1, h2, h3, h4, h5, h6,
+p, li, a, button, span, .navbar, .btn {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+code, pre, .ct-date, .tech-chip, .badge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* Align Navbar brand & links to the exact same 15px grid line as page content */
+.navbar {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.navbar > .container {
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+}
+
+/* Remove misaligned ::before glow circle and use silhouette-exact drop-shadow glow */
+.tech-item-labeled::before {
+  display: none !important;
+  content: none !important;
+}
+
+.tech-item-labeled img {
+  filter: drop-shadow(0 0 8px rgba(41, 214, 205, 0.25));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.tech-item-labeled:hover img {
+  transform: translateY(-4px) scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(41, 214, 205, 0.65));
+}
+
+[data-theme="dark"] .tech-item-labeled img[alt="ROS/ROS2"],
+[data-theme="dark"] .tech-item-labeled img[alt="Bash"] {
+  filter: brightness(0) invert(0.92) drop-shadow(0 0 8px rgba(41, 214, 205, 0.25));
+}
+
+[data-theme="dark"] .tech-item-labeled:hover img[alt="ROS/ROS2"],
+[data-theme="dark"] .tech-item-labeled:hover img[alt="Bash"] {
+  filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(41, 214, 205, 0.65));
+}
+
+[data-theme="dark"] .tech-item-labeled img[alt="AWS"] {
+  filter: brightness(1.6) contrast(1.15) drop-shadow(0 0 8px rgba(41, 214, 205, 0.22));
+}
+
+/* Directional timeline reveal (slides smoothly in from rail) */
+.ct-item.reveal-item {
+  transform: translateX(-14px);
+}
+
+.ct-item.reveal-item.reveal-visible {
+  transform: translateX(0);
+}
+
+/* Smooth filter reveal for project cards */
+.project-grid-item.filter-shown {
+  animation: filterCardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes filterCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reading Progress Bar on Project Detail Pages */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 9999;
+  background: linear-gradient(to right, rgb(3, 161, 224), #29d6cd);
+  transition: width 0.08s linear;
+}

@@ -143,6 +143,24 @@ function initAvatarHoverEffects(avatar) {
 }
 
 /**
+ * Reading progress bar on project detail pages.
+ */
+function initReadingProgress() {
+  const bar = document.getElementById("readingProgressBar");
+  if (!bar) return;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  }
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+}
+
+/**
  * Main entry point.
  */
 document.addEventListener("DOMContentLoaded", function () {
@@ -162,6 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initScrollArrow(scrollArrow);
   initAvatarHoverEffects(avatar);
   initScrollReveal();
+  initReadingProgress();
 
   // Smooth fade-out only for internal HTML page links (never PDFs, external links, or anchors)
   const links = document.querySelectorAll("a[href]");
