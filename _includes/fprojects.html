@@ -1,28 +1,27 @@
-<div id="featured-projects" class="mt-5 pt-3">
-  <div class="d-flex justify-content-between align-items-baseline mb-4 wow animated fadeInUp" data-wow-delay="0.1s">
-    <h2 class="section-heading mb-0">Featured Projects</h2>
-    <a href="{{ '/projects/' | relative_url }}" class="view-all-link">
-      View all projects <i class="fas fa-arrow-right ml-1"></i>
-    </a>
-  </div>
-  <div class="row">
-    {% for project in site.projects %}
-      {% if project.name contains 'ARIAC' or project.name contains 'Obstacle Recognition' or project.name contains 'RRT*' %}
-        {% assign project_type = "local" %}
-        {% assign project_id = project.name | slugify %}
-        {% assign project_img = project.image %}
-        {% assign project_name = project.name %}
-        {% assign project_desc = project.description %}
-        {% assign project_tools = project.tools %}
-        {% if project.external_url %}
-          {% assign project_url = project.external_url %}
-        {% else %}
-          {% assign project_url = project.url | relative_url %}
-        {% endif %}
-        <div class="col-md-4 mb-4 d-flex">
+<div id="featured-projects">
+    <div class="m-3 wow animated slideInUp" data-wow-delay="0.15s">
+      <br /><br /><br />
+      <h2>Featured Projects</h2>
+    </div>
+    <div class="card-columns m-3 mt-4">
+      {% for project in site.projects %}
+        {% if project.name contains 'RC-NFQ' or project.name contains 'ARIAC' or project.name contains 'RRT*' %}
+          {% assign project_type = "local" %}
+          {% assign project_id = project.name | slugify %}
+          {% assign project_img = project.image %}
+          {% assign project_name = project.name %}
+          {% assign project_desc = project.description %}
+          {% assign project_tools = project.tools %}
+          {% if project.external_url %}
+            {% assign project_url = project.external_url %}
+          {% else %}
+            {% assign project_url = project.url | relative_url %}
+          {% endif %}
           {% include projects/project-card.html %}
-        </div>
-      {% endif %}
-    {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    <p class="text-center">
+      {% include elements/button.html link="/projects" text="View all" %}
+    </p>
   </div>
-</div>

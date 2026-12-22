@@ -2,30 +2,34 @@
 - title: Robotics Software Engineer
   from: November 2025
   to: Present
-  description: "<strong>Roboteon Inc.</strong> &middot; San Jose, CA<ul><li>Architected fault-tolerant, asynchronous Python, C++, and ROS microservices for real-time fleet-state sync, sensor ingestion, cross-vendor map alignment, localization recovery, traffic control, and collision avoidance.</li><li>Drove prototyping through customer delivery as the sole US robotics engineer, helping secure <strong>3 new clients</strong> through <strong>5 PoCs</strong>, multiple pilots, <strong>20+ demos</strong>, and trade shows.</li><li>Increased warehouse throughput (pallets/hr) by <strong>16%</strong> at a major beverage distributor via a hybrid layout of <strong>10 autonomous forklifts</strong> alongside manual ones, owning commissioning, UAT, operator training, and support.</li><li>Built a vendor-agnostic AMR orchestration layer unifying heterogeneous fleets (OTTO, MiR, OMRON, SEER) over ROS and REST APIs for centralized mission dispatch and fleet visibility.</li><li>Programmed FANUC CRX-10iA/L cobots and Yaskawa industrial arms (YRC1000 controller) with custom vision pipelines (Intel RealSense D435, Orbbec Gemini 435Le) for autonomous case/box picking and placement onto AMRs.</li><li>Integrated warehouse workcells and facility peripherals—connecting Allen-Bradley PLCs, conveyors, RTLS, pick-to-light systems, networking, and Zigbee/IoT door controllers.</li></ul>"
+  description: "<strong>Roboteon Inc.</strong><br><strong>Location:</strong> San Jose, CA"
 
 - title: Systems Integration Engineer
   from: August 2025
   to: November 2025
-  description: "<strong>OTTO by Rockwell Automation</strong> &middot; Fort Wayne, IN<ul><li>Built AMR workflows and fleet maps for <strong>~100 robots</strong> across two plant deployments, optimizing fleet traffic flow.</li><li>Integrated AMRs with plant middleware (Nexia, automotive plant systems) via REST APIs; analyzed rosbag and RViz visualizations to debug fleet issues and tracked escalations through Jira.</li><li>Authored acceptance tests and built virtual fleet test servers (VRA) on AWS to validate updates before plant rollout.</li><li>Delivered Tier-3 support, troubleshooting runbooks, and on-site training for ~10 plant technicians to sustain AMR operations.</li></ul>"
+  description: "<strong>OTTO by Rockwell Automation</strong><br><strong>Location:</strong> Fort Wayne, IN<br><br>Engineered AMR workflows, fleet maps, intervention logs, and site reports for ∼100 robots across two large-scale plant projects, addressing system design issues, optimizing fleet traffic management, and standardizing deployment documentation<br><br>Integrated AMRs with middleware (Nexia, GM systems) via REST APIs; debugged rosbag and RViz logs, analyzed visualizations, and escalated issues through Jira — improving travel time by 12% and cutting queuing by 20%<br><br>Commissioned deployments by authoring acceptance tests, validating middleware integrations, and building VRA test servers on AWS to trial workflow and system enhancements<br><br>Delivered Tier-3 support and structured training to ∼10 plant employees, combining technical documentation, troubleshooting workflows, and on-site validation to ensure reliable, long-term AMR operations"
 
 - title: Robotics Intern
   from: March 2025
   to: July 2025
-  description: "<strong>RoBuildX Inc.</strong> &middot; Remote<ul><li>Built parametric URDF/XACRO models, MoveIt2 pipelines (<strong>sub-10 mm</strong> Gazebo placement accuracy), ROS2 Gazebo sensor/actuator plugins, and automated trajectory/safety-interlock tests for an autonomous wall-panel placement robot.</li><li>Designed upper-rail gripper controls and payload kits for a <strong>500 kg payload AMR</strong>, fusing LiDAR, IMU, and AprilTag data with Nav2 planners for dynamic navigation.</li></ul>"
+  description: "<strong>RoBuildX Inc. (Remote)</strong><br><br>Developed parametric URDF/XACRO models for the Roofie wall-panel placer, integrating MoveIt2 pipelines and achieving sub-10 mm placement accuracy in Gazebo<br><br>Migrated Gazebo sensor and actuator plugins to ROS2 and built automated test frameworks to validate trajectories and safety interlocks — reducing commissioning time by 30%<br><br>Designed upper-rail gripper controls and payload kits for a 500 kg AMR, fusing LiDAR, IMU, and AprilTag data with Nav2 planners for reliable dynamic navigation"
 
 - title: Graduate Teaching Assistant
   from: August 2023
   to: December 2024
-  description: "<strong>Department of Mechanical Engineering, University of Maryland</strong> &middot; College Park, MD<br>Led hands-on SolidWorks and Autodesk Inventor labs for 600+ undergraduate students, mentoring CAD modeling and collaborating with faculty on coursework and grading."
+  description: "<strong>Department of Mechanical Engineering, University of Maryland</strong><br><br>Delivered hands-on instruction in SolidWorks and Autodesk Inventor to over 600 students, improving design accuracy by 25% through advanced CAD lectures, targeted feedback, and collaboration with faculty on grading and assessments"
 
-# Education
+- title: Assistant Operations Manager
+  from: June 2023
+  to: December 2024
+  description: "<strong>Conferences and Visitor Services, University of Maryland</strong><br><br>Directed linen operations across 120+ programs, implementing a custom database to maintain 100% inventory tracking accuracy, achieve a 50% cost reduction, boost efficiency by 30%, and supervise a team of 25 members"
+
 - title: Master of Engineering in Robotics
   from: January 2023
   to: December 2024
-  description: "<strong>University of Maryland, College Park, MD</strong><br><strong>GPA:</strong> 3.91/4.0"
+  description: "<strong>University of Maryland, College Park, MD</strong><br><strong>GPA:</strong> 3.91/4.0<br><br><strong>Coursework:</strong> Perception and Planning for Autonomous Robots, Robot Modeling and Controls, AI and Deep Learning, Reinforcement Learning, Manufacturing Robotic Systems, Rehabilitation Robotics"
 
-- title: Bachelor of Technology in Mechanical Engineering (Mechatronics)
+- title: Bachelor of Technology in Mechatronics
   from: July 2018
   to: July 2022
-  description: "<strong>Jawaharlal Nehru Technological University Hyderabad (MGIT), India</strong><br><strong>GPA:</strong> 7.84/10"
+  description: "<strong>Mahatma Gandhi Institute of Technology, India</strong><br><strong>GPA:</strong> 7.84/10<br><br><strong>Coursework:</strong> Kinematics and Dynamics of Machinery, Robotics and Automation, CAD/CAM, Finite Element Methods, Motion Control Design, Switching Theory and Logic Design, Microprocessors and Microcontrollers, Fundamentals of IoT, MEMS, Material Science, Automotive and Manufacturing Processes, Automobile Engineering, Operations Research"

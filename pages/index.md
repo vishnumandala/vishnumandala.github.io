@@ -5,7 +5,10 @@ permalink: /
 
 {% include landing.html %}
 
-<section id="about" class="home-content-section">
+<div style="height: 5vh;"></div>
+
+<!-- About Section (Initially Hidden) -->
+<section id="about" class="hidden-section">
   {% include about.html %}
   {% include fprojects.html %}
 </section>
