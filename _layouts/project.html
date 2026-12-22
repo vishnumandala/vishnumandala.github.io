@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<div class="container project-layout-container py-3">
+<div class="project-layout-container py-3">
 
   <!-- Back Button -->
   <a href="{{ site.baseurl }}/projects/" class="back-button" style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-weight: 600;">
@@ -12,14 +12,14 @@ layout: default
   <!-- Project Header Hero -->
   <div class="project-hero" style="position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 28px;">
     {% if page.image %}
-      <div style="position: absolute; inset: 0; z-index: 1; filter: blur(45px); opacity: 0.22; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
+      <div style="position: absolute; inset: 0; z-index: 1; filter: blur(55px); opacity: 0.1; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
     {% endif %}
 
     <div class="hero-content p-4 p-md-5" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;">
       <h1 class="project-hero-title font-weight-bold mb-3">{{ page.name }}</h1>
 
       {% if page.description %}
-        <p class="lead text-muted mb-4" style="max-width: 760px;">{{ page.description }}</p>
+        <p class="project-hero-desc mb-4" style="max-width: 760px;">{{ page.description }}</p>
       {% endif %}
 
       <div class="d-flex justify-content-center flex-wrap mb-4" style="gap: 8px;">
@@ -44,10 +44,8 @@ layout: default
 
   <!-- Featured Media -->
   {% if page.image %}
-    <div class="featured-image-container mb-5">
-      <div class="project-media-frame">
-        <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid project-hero-media">
-      </div>
+    <div class="featured-image-container mb-5 text-center">
+      <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid project-hero-media shadow-lg">
     </div>
   {% endif %}
 
@@ -151,28 +149,19 @@ document.addEventListener('DOMContentLoaded', function () {
     word-break: break-word;
   }
 
-  .project-media-frame {
-    width: 100%;
-    border-radius: 16px;
-    padding: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(150, 150, 150, 0.14);
-  }
-
-  [data-theme="dark"] .project-media-frame {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(255, 255, 255, 0.07);
+  .project-hero-desc {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    opacity: 0.85;
   }
 
   .project-hero-media {
     max-height: 440px;
     width: auto;
     max-width: 100%;
-    border-radius: 10px;
+    border-radius: 14px;
     object-fit: contain;
+    border: 1px solid rgba(150, 150, 150, 0.16);
   }
 
   [data-theme="dark"] .btn-repo,

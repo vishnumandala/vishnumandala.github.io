@@ -1616,3 +1616,34 @@ body.fade-out {
 .ct-marker-active {
   animation: pulseCyanDot 2.4s ease-in-out infinite;
 }
+
+
+/* Exact 6-column single-row icon alignment + baseline fix for ROS/ROS2 */
+.tech-icons-labeled {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem !important;
+  align-items: start;
+}
+
+@media (max-width: 576px) {
+  .tech-icons-labeled {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tech-item-labeled {
+  min-width: 0 !important;
+}
+
+.tech-item-labeled img {
+  width: 36px !important;
+  height: 36px !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+.tech-item-labeled span {
+  white-space: nowrap;
+  font-size: 0.73rem;
+}
