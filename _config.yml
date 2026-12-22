@@ -1,8 +1,8 @@
 ### Site Settings ###
 title               : Vishnu Mandala
 description         : >-
-                      Robotics Software Engineer at Roboteon Inc. | 
-                      Robotics and AI/ML Enthusiast
+                      Robotics Software Engineer at Roboteon Inc. | Building production AMR fleets,
+                      multi-robot orchestration, and industrial automation systems
 baseurl             : ""
 url                 : "https://vishnu-mandala.com"
 repository          : vishnumandala/vishnumandala.github.io     

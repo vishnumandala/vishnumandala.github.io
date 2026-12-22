@@ -1,252 +1,142 @@
-<h1>About Me</h1>
-<p>Hi! I'm <strong>Vishnu Mandala</strong>, a Robotics Engineer at <strong>Roboteon Inc.</strong> in San Jose, California. I hold a Master’s in Robotics Engineering from the <strong>University of Maryland, College Park</strong>, where I specialized in robot perception, motion planning, and control.</p>
-
-<p>I build intelligent robotic systems that connect software, hardware, and automation into cohesive, reliable solutions. My experience spans the full innovation lifecycle—from <strong>architecting core navigation stacks at early-stage startups to optimizing fleets at industrial scale</strong>.</p>
-
-<p>At <strong>Roboteon</strong> and previously at <strong>RoBuildX</strong>, I honed my ability to build from scratch, developing parametric models, MoveIt pipelines, and sensor integration for novel mobile manipulators. I balance this "builder" mindset with the rigor I gained at <strong>OTTO by Rockwell Automation</strong>, where I engineered workflows for nearly 100 AMRs, ensuring stability and efficiency in complex brownfield environments.</p>
-
-<p>Beyond the code, I am driven by a love for <strong>learning and sharing knowledge</strong>. Whether teaching advanced CAD to over 600 students at UMD or mentoring peers on ROS2 best practices, I believe that the best engineering cultures are built on collaboration and continuous growth.</p>
-
-<p>I’m passionate about <strong>bridging robotics, AI, and control engineering</strong> to push the boundaries of what machines can achieve—efficiently, intelligently, and safely.</p>
-
-{% if page.url == '/' %}
-  <p class="text-center">
-    {% include elements/button.html link="/about" text="Know More" %}
+<div class="about-block">
+  <h2 class="section-heading">About Me</h2>
+  <p class="about-lead">
+    I'm <strong>Vishnu Mandala</strong>, a Robotics Software Engineer at <strong>Roboteon Inc.</strong> in San Jose, CA, with an M.Eng. in Robotics from the <strong>University of Maryland, College Park</strong> (3.91 GPA).
   </p>
-{% endif %}
 
+  <p>
+    I design, build, and deploy production autonomous mobile robot (AMR) and industrial manipulation systems—bridging fault-tolerant Python/C++/ROS software architecture with live warehouse hardware. As the sole US robotics engineer at <strong>Roboteon</strong>, I own systems from rapid prototyping to customer rollout: architecting asynchronous multi-robot orchestration across heterogeneous fleets (OTTO, MiR, OMRON, SEER), programming <strong>FANUC CRX-10iA/L</strong> cobots and <strong>Yaskawa (YRC1000)</strong> arms with custom vision pipelines (Intel RealSense D435, Orbbec Gemini 435Le), and integrating <strong>Allen-Bradley PLCs</strong>, conveyors, RTLS, pick-to-light, and Zigbee/IoT peripherals.
+  </p>
 
-{% if page.url == '/about/' %}
-<h1>Tech Stack Usage Across Projects</h1>
-<div class="row">
-    {% include about/skills.html title="" source=site.data.programming-skills %}
-    {% include about/skills.html title="" source=site.data.ai-ml-skills %}
+  <p>
+    Recently, I designed and commissioned a hybrid deployment of <strong>10 autonomous forklifts</strong> at a major beverage distributor that increased warehouse throughput (pallets/hr) by <strong>16%</strong>, and helped secure <strong>3 new clients</strong> across 5 PoCs, multiple pilots, and 20+ demos. Previously, I engineered AMR workflows and middleware integrations for <strong>~100 robots</strong> across two plant deployments at <strong>OTTO by Rockwell Automation</strong>, and developed ROS2/MoveIt2/Nav2 pipelines for a 500 kg payload AMR at <strong>RoBuildX</strong>.
+  </p>
+
+  {% if page.url == '/' %}
+    <div class="mt-4">
+      <a href="{{ '/about/' | relative_url }}" class="cta-outline-btn">
+        Full Experience &amp; Timeline <i class="fas fa-arrow-right ml-2"></i>
+      </a>
+    </div>
+  {% endif %}
 </div>
-{% endif %}
 
-<div class="tech-section">
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.1s">
-        <h2>Programming Languages</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
-                <span class="tech-name">Python</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++">
-                <span class="tech-name">C++</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C">
-                <span class="tech-name">C</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bash/bash-original.svg" alt="Bash">
-                <span class="tech-name">Bash</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript">
-                <span class="tech-name">JavaScript</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/matlab/matlab-original.svg" alt="MATLAB">
-                <span class="tech-name">MATLAB</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/?size=100&id=yqf95864UzeQ&format=png&color=000000" 
-                alt="CUDA">
-                <span class="tech-name">CUDA</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" alt="Kotlin">
-                <span class="tech-name">Kotlin</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML">
-                <span class="tech-name">HTML</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS">
-                <span class="tech-name">CSS</span>
-            </div>
-        </div>
-        <p class="tech-description">My core languages for software development, robotics, and AI applications.</p>
+<!-- Modernized Categorized Tech Stack -->
+<div class="stack-section mt-5">
+  <h2 class="section-heading">Technical Stack</h2>
+  <div class="stack-grid">
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.05s">
+      <div class="stack-card-header"><i class="fas fa-code"></i> Languages</div>
+      <div class="stack-pills">
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">C++</span>
+        <span class="stack-pill">C</span>
+        <span class="stack-pill">CUDA</span>
+        <span class="stack-pill">Bash</span>
+        <span class="stack-pill">JavaScript</span>
+      </div>
     </div>
 
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.2s">
-        <h2>AI & Machine Learning</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg" alt="PyTorch">
-                <span class="tech-name">PyTorch</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow">
-                <span class="tech-name">TensorFlow</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/keras/keras-original.svg" alt="Keras">
-                <span class="tech-name">Keras</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-learn">
-                <span class="tech-name">Scikit-learn</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" alt="Pandas">
-                <span class="tech-name">Pandas</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" alt="NumPy">
-                <span class="tech-name">NumPy</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib">
-                <span class="tech-name">Matplotlib</span>
-            </div>
-        </div>
-        <p class="tech-description">My preferred tools for machine learning, deep learning, and data analysis.</p>
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.1s">
+      <div class="stack-card-header"><i class="fas fa-robot"></i> Robotics &amp; Autonomy</div>
+      <div class="stack-pills">
+        <span class="stack-pill">ROS / ROS2</span>
+        <span class="stack-pill">Nav2</span>
+        <span class="stack-pill">MoveIt</span>
+        <span class="stack-pill">Gazebo</span>
+        <span class="stack-pill">RViz</span>
+        <span class="stack-pill">URDF</span>
+        <span class="stack-pill">Isaac Sim</span>
+        <span class="stack-pill">SLAM</span>
+        <span class="stack-pill">Fleet Traffic Management</span>
+        <span class="stack-pill">Collision Avoidance</span>
+      </div>
     </div>
 
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.3s">
-        <h2>Robotics Frameworks</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/ros-infrastructure/artwork/master/ros_logo.svg" alt="ROS/ROS2">
-                <span class="tech-name">ROS/ROS2</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gazebo/gazebo-original.svg" alt="Gazebo">
-                <span class="tech-name">Gazebo</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/opencv/opencv-original.svg" alt="OpenCV">
-                <span class="tech-name">OpenCV</span>
-            </div>
-        </div>
-        <p class="tech-description">Essential frameworks for robotics development, simulation, and computer vision.</p>
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.15s">
+      <div class="stack-card-header"><i class="fas fa-industry"></i> Industrial Automation</div>
+      <div class="stack-pills">
+        <span class="stack-pill">FANUC CRX-10iA/L</span>
+        <span class="stack-pill">Yaskawa YRC1000</span>
+        <span class="stack-pill">Allen-Bradley PLC</span>
+        <span class="stack-pill">OPC UA</span>
+        <span class="stack-pill">RTLS</span>
+        <span class="stack-pill">Pick-to-Light</span>
+        <span class="stack-pill">Zigbee / IoT</span>
+        <span class="stack-pill">Conveyors</span>
+      </div>
     </div>
 
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.4s">
-        <h2>Productivity Tools</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-plain.svg" alt="Photoshop">
-                <span class="tech-name">Photoshop</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/?size=100&id=17949&format=png&color=000000" alt="Google Workspace">
-                <span class="tech-name">Google Workspace</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/color/480/microsoft-office-2019.png" alt="Microsoft Office">
-                <span class="tech-name">Microsoft Office</span>
-            </div>
-        </div>
-        <p class="tech-description">Essential tools for documentation, collaboration, and content creation.</p>
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.2s">
+      <div class="stack-card-header"><i class="fas fa-server"></i> Backend, Data &amp; Cloud</div>
+      <div class="stack-pills">
+        <span class="stack-pill">PostgreSQL</span>
+        <span class="stack-pill">TimescaleDB</span>
+        <span class="stack-pill">Redis</span>
+        <span class="stack-pill">MQTT</span>
+        <span class="stack-pill">WebSockets</span>
+        <span class="stack-pill">REST APIs</span>
+        <span class="stack-pill">Docker</span>
+        <span class="stack-pill">Linux</span>
+        <span class="stack-pill">Git / CI-CD</span>
+        <span class="stack-pill">CMake</span>
+        <span class="stack-pill">AWS</span>
+        <span class="stack-pill">Jira</span>
+      </div>
     </div>
 
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.5s">
-        <h2>Development Tools</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git">
-                <span class="tech-name">Git</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker">
-                <span class="tech-name">Docker</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux">
-                <span class="tech-name">Linux</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cmake/cmake-original.svg" alt="CMake">
-                <span class="tech-name">CMake</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="VSCode">
-                <span class="tech-name">VSCode</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jupyter/jupyter-original.svg" alt="Jupyter">
-                <span class="tech-name">Jupyter</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/raspberrypi/raspberrypi-original.svg" alt="Raspberry Pi">
-                <span class="tech-name">Raspberry Pi</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/arduino/arduino-original.svg" alt="Arduino">
-                <span class="tech-name">Arduino</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/windows8/windows8-original.svg" alt="Windows">
-                <span class="tech-name">Windows</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/jira/jira-original.svg" alt="Jira">
-                <span class="tech-name">Jira</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://raw.githubusercontent.com/devicons/devicon/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS">
-                <span class="tech-name">AWS</span>
-            </div>
-        </div>
-        <p class="tech-description">Essential tools for version control, development environments, and build systems.</p>
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.25s">
+      <div class="stack-card-header"><i class="fas fa-eye"></i> Perception, AI &amp; Hardware</div>
+      <div class="stack-pills">
+        <span class="stack-pill">PyTorch</span>
+        <span class="stack-pill">TensorFlow / Keras</span>
+        <span class="stack-pill">OpenCV</span>
+        <span class="stack-pill">YOLO</span>
+        <span class="stack-pill">Reinforcement Learning</span>
+        <span class="stack-pill">NumPy / Eigen</span>
+        <span class="stack-pill">LiDAR</span>
+        <span class="stack-pill">Intel RealSense D435</span>
+        <span class="stack-pill">Orbbec Gemini 435Le</span>
+        <span class="stack-pill">IMU</span>
+        <span class="stack-pill">NVIDIA Jetson</span>
+        <span class="stack-pill">Raspberry Pi</span>
+      </div>
     </div>
 
-    <div class="tech-category wow animated slideInUp" data-wow-delay="0.6s">
-        <h2>CAD & Simulation</h2>
-        <div class="tech-icons">
-            <div class="tech-item">
-                <img src="https://img.icons8.com/?size=100&id=62397&format=png&color=000000" alt="SolidWorks">
-                <span class="tech-name">SolidWorks</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/?size=100&id=zoQNykk0EzrK&format=png&color=000000" alt="ANSYS">
-                <span class="tech-name">ANSYS</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/color/480/autodesk-fusion-360.png" alt="Fusion 360">
-                <span class="tech-name">Fusion 360</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://seeklogo.com/images/A/autocad-logo-69326D7728-seeklogo.com.png" alt="AutoCAD">
-                <span class="tech-name">AutoCAD</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://img.icons8.com/?size=100&id=nHO01oOdNoK4&format=png&color=000000" alt="Creo">
-                <span class="tech-name">Creo</span>
-            </div>
-            <div class="tech-item">
-                <img src="https://cdn.freelogovectors.net/wp-content/uploads/2023/05/inventor_logo_autodesk-freelogovectors.net_.png" alt="Inventor">
-                <span class="tech-name">Inventor</span>
-            </div>
-        </div>
-        <p class="tech-description">Tools for mechanical design, FEA analysis, and 3D modeling.</p>
+    <div class="stack-card glass-panel wow animated fadeInUp" data-wow-delay="0.3s">
+      <div class="stack-card-header"><i class="fas fa-drafting-compass"></i> Controls &amp; CAD</div>
+      <div class="stack-pills">
+        <span class="stack-pill">PID</span>
+        <span class="stack-pill">LQR / LQG</span>
+        <span class="stack-pill">Kalman Filter</span>
+        <span class="stack-pill">MATLAB / Simulink</span>
+        <span class="stack-pill">SolidWorks</span>
+        <span class="stack-pill">ANSYS</span>
+        <span class="stack-pill">Autodesk Inventor</span>
+        <span class="stack-pill">AutoCAD</span>
+      </div>
     </div>
+  </div>
 </div>
 
 {% if page.url == '/about/' %}
-<h1>Timeline</h1> 
-<div class="row">
-{% include about/timeline.html %}
+<div class="mt-5">
+  <h2 class="section-heading">Experience &amp; Education</h2>
+  <div class="row">
+    {% include about/timeline.html %}
+  </div>
 </div>
 
-<br>
-<h2>Activities</h2>
-<ul>
-    <li><strong>Vehicle Prototype Developer</strong> – QUADTEK RACING, Mahatma Gandhi Institute of Technology (FMAE BAJA 2021)</li>
-    <li>Designed and optimized a BAJA off-road prototype in SolidWorks and ANSYS—refined chassis, suspension, and roll-cage via FEA and field tests, cutting frame weight 12% while meeting FMAE/SAE safety factors > 2.0</li>
-    <li>Engineered custom PCB-based electrical architecture integrating sensors and actuators for real-time data logging and control</li>
-</ul>
-
-<h2>Certifications</h2>
-<ul>
-    <li><a href="https://www.udemy.com/certificate/UC-54ab0439-9cc2-436d-a73f-34e7173a6ce2/" target="_blank">Master Statistics & Machine Learning: Intuition, Math, Code - Udemy (Oct 2024)</a></li>
-    <li><a href="https://www.udemy.com/certificate/UC-a2ca6c3a-098d-4dd4-9541-8a17e752c319/" target="_blank">A Deep Understanding of Deep Learning - Udemy (Oct 2024)</a></li>
-    <li>Artificial Intelligence and Machine Learning - E-Cell, Indian Institute of Technology (Jul 2018)</li>
-</ul>
+<div class="mt-5">
+  <h2 class="section-heading">Activities</h2>
+  <div class="glass-panel p-4">
+    <div class="d-flex justify-content-between flex-wrap mb-2">
+      <strong>Vehicle Prototype Developer — QUADTEK RACING (MGIT)</strong>
+      <span class="text-muted">FMAE BAJA 2021</span>
+    </div>
+    <p class="mb-0">
+      Designed and FEA-validated a BAJA off-road chassis, suspension, and roll-cage in SolidWorks/ANSYS (FMAE/SAE safety factor &ge; 2.0), built a custom sensor data-logging PCB harness, and led a 7-member fabrication team to finish assembly two weeks early.
+    </p>
+  </div>
+</div>
 {% endif %}
