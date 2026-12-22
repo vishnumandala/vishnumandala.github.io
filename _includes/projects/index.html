@@ -1,0 +1,72 @@
+<div class="projects-page-wrapper py-4">
+  <div class="projects-header mb-4 wow animated fadeIn" data-wow-delay="0.05s">
+    <h1 class="font-weight-bold mb-2">Projects</h1>
+    <p class="text-muted mb-4" style="max-width: 680px;">
+      Selected robotics, autonomy, perception, and control engineering projects spanning ROS2, motion planning, computer vision, and hardware prototyping.
+    </p>
+
+    <!-- Category Filter Bar -->
+    <div class="project-filters" id="projectFilters">
+      <button type="button" class="filter-btn active" data-filter="all">All ({{ site.projects | size }})</button>
+      <button type="button" class="filter-btn" data-filter="ros">ROS &amp; Autonomy</button>
+      <button type="button" class="filter-btn" data-filter="ai">Perception &amp; AI</button>
+      <button type="button" class="filter-btn" data-filter="controls">Controls &amp; Hardware</button>
+    </div>
+  </div>
+
+  <div class="row mt-4" id="projectsGrid">
+    {% for project in site.projects %}
+      {% assign tools_str = project.tools | join: ' ' | downcase %}
+      {% assign cats = "" %}
+      {% if tools_str contains 'ros' or tools_str contains 'slam' or tools_str contains 'rrt' or tools_str contains 'agv' or tools_str contains 'turtlebot' or tools_str contains 'gazebo' %}
+        {% assign cats = cats | append: " ros" %}
+      {% endif %}
+      {% if tools_str contains 'yolo' or tools_str contains 'pytorch' or tools_str contains 'tensorflow' or tools_str contains 'opencv' or tools_str contains 'dqn' or tools_str contains 'cnn' or tools_str contains 'neural' %}
+        {% assign cats = cats | append: " ai" %}
+      {% endif %}
+      {% if tools_str contains 'matlab' or tools_str contains 'kalman' or tools_str contains 'lyapunov' or tools_str contains 'pid' or tools_str contains 'solidworks' or tools_str contains 'arduino' or tools_str contains 'ansys' %}
+        {% assign cats = cats | append: " controls" %}
+      {% endif %}
+
+      {% assign project_img = project.image %}
+      {% assign project_name = project.name %}
+      {% assign project_desc = project.description %}
+      {% assign project_tools = project.tools %}
+      {% if project.external_url %}
+        {% assign project_url = project.external_url %}
+      {% else %}
+        {% assign project_url = project.url | relative_url %}
+      {% endif %}
+
+      <div class="col-lg-4 col-md-6 mb-4 d-flex project-grid-item" data-categories="{{ cats | strip }}">
+        {% include projects/project-card.html %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const buttons = document.querySelectorAll('#projectFilters .filter-btn');
+  const items = document.querySelectorAll('#projectsGrid .project-grid-item');
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const filter = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      items.forEach(function (item) {
+        const cats = (item.getAttribute('data-categories') || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          item.classList.remove('d-none');
+          item.classList.add('d-flex');
+        } else {
+          item.classList.add('d-none');
+          item.classList.remove('d-flex');
+        }
+      });
+    });
+  });
+});
+</script>

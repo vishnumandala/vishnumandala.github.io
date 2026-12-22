@@ -1,0 +1,42 @@
+<div class="custom-timeline">
+  {% for item in site.data.timeline %}
+    {% assign is_current = false %}
+    {% if item.to == "Present" %}
+      {% assign is_current = true %}
+    {% endif %}
+    <div class="ct-item wow animated fadeInUp" data-wow-delay="0.08s">
+      <div class="ct-marker {% if is_current %}ct-marker-active{% endif %}"></div>
+      <div class="ct-card">
+        <div class="ct-header">
+          <div>
+            <h4 class="ct-title">{{ item.title }}</h4>
+            {% if item.company %}
+              <div class="ct-subtitle">
+                <strong>{{ item.company }}</strong>{% if item.location %} &middot; <span>{{ item.location }}</span>{% endif %}
+              </div>
+            {% endif %}
+          </div>
+          <span class="ct-date {% if is_current %}ct-date-active{% endif %}">
+            {{ item.from }} &ndash; {{ item.to }}
+          </span>
+        </div>
+        {% if item.highlights %}
+          <ul class="ct-list">
+            {% for point in item.highlights %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        {% elsif item.description %}
+          <div class="ct-desc">{{ item.description }}</div>
+        {% endif %}
+        {% if item.tags %}
+          <div class="ct-tags">
+            {% for tag in item.tags %}
+              <span class="tech-chip">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>

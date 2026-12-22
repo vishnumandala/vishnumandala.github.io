@@ -2,35 +2,33 @@
 layout: default
 ---
 
-<div class="project-layout-container" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+<div class="project-layout-container" style="max-width: 1180px; margin: 0 auto; padding: 20px;">
 
   <!-- Back Button -->
-  <a href="{{ site.baseurl }}/projects/" class="back-button wow animated slideInDown" data-wow-delay="0.1s" style="display: inline-block; margin-bottom: 20px; color: inherit; font-weight: 600;">
-      <i class="fas fa-arrow-left" style="margin-right: 5px;"></i> Back to Projects
+  <a href="{{ site.baseurl }}/projects/" class="back-button wow animated slideInDown" data-wow-delay="0.05s" style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-weight: 600;">
+    <i class="fas fa-arrow-left"></i> Back to Projects
   </a>
 
   <!-- Project Header Hero -->
-  <div class="project-hero" style="position: relative; overflow: hidden; border-radius: 15px; margin-bottom: 40px; background: rgba(40, 42, 54, 0.05);">
-    
-    <!-- Optional Blurred Backdrop -->
+  <div class="project-hero" style="position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 32px;">
     {% if page.image %}
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; filter: blur(40px); opacity: 0.3; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
+      <div style="position: absolute; inset: 0; z-index: 1; filter: blur(45px); opacity: 0.25; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
     {% endif %}
 
-    <div class="hero-content p-4 p-md-5 wow animated fadeIn" data-wow-delay="0.2s" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;">
-      <h1 class="display-4 font-weight-bold mb-3" style="word-break: break-word;">{{ page.name }}</h1>
-      
+    <div class="hero-content p-4 p-md-5 wow animated fadeIn" data-wow-delay="0.1s" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <h1 class="project-hero-title font-weight-bold mb-3">{{ page.name }}</h1>
+
       {% if page.description %}
-      <p class="lead text-muted mb-4" style="max-width: 800px;">{{ page.description }}</p>
+        <p class="lead text-muted mb-4" style="max-width: 760px;">{{ page.description }}</p>
       {% endif %}
 
       <div class="d-flex justify-content-center flex-wrap mb-4" style="gap: 8px;">
         {% for tag in page.tools %}
-        <span class="badge badge-pill text-primary border border-primary px-3 py-2" style="font-size: 0.9rem; cursor: default; user-select: none;">{{ tag }}</span>
+          <span class="tech-chip">{{ tag }}</span>
         {% endfor %}
       </div>
 
-      <div class="d-flex justify-content-center" style="gap: 15px;">
+      <div class="d-flex justify-content-center flex-wrap" style="gap: 12px;">
         {% if site.github_username and page.repo %}
           <a href="https://github.com/{{ site.github_username }}/{{ page.repo }}" class="btn btn-repo rounded-pill shadow-sm d-flex align-items-center" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github" style="margin-right: 8px;"></i> View Source
@@ -44,40 +42,273 @@ layout: default
     </div>
   </div>
 
-  <!-- Featured Image Display -->
+  <!-- Featured Media -->
   {% if page.image %}
-  <div class="featured-image-container mb-5 text-center wow animated slideInUp" data-wow-delay="0.3s">
-    <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid rounded shadow-lg" style="width: 100%; max-width: 1000px; margin: 0 auto; display: block; object-fit: cover;">
-  </div>
+    <div class="featured-image-container mb-5 text-center wow animated fadeInUp" data-wow-delay="0.15s">
+      <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid project-hero-media shadow-lg">
+    </div>
   {% endif %}
 
-  <!-- Main Markdown Content -->
-  <div class="project-content markdown-body wow animated fadeIn" data-wow-delay="0.4s" style="max-width: 900px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem;">
-    {{ content }}
+  <!-- Two-Column Body: Sticky TOC + Content -->
+  <div class="project-body-grid">
+    <aside class="project-toc-sidebar d-none d-lg-block" id="projectTocSidebar">
+      <div class="project-toc-card">
+        <div class="project-toc-title">On this page</div>
+        <nav id="projectTocNav"></nav>
+      </div>
+    </aside>
+
+    <article class="project-content markdown-body" id="projectContent">
+      {{ content }}
+    </article>
   </div>
 
+  <!-- Previous / Next Project Navigation -->
+  {% assign projects = site.projects %}
+  {% assign prev_project = nil %}
+  {% assign next_project = nil %}
+  {% for p in projects %}
+    {% if p.url == page.url %}
+      {% assign prev_idx = forloop.index0 | minus: 1 %}
+      {% assign next_idx = forloop.index0 | plus: 1 %}
+      {% if prev_idx >= 0 %}
+        {% assign prev_project = projects[prev_idx] %}
+      {% endif %}
+      {% if next_idx < projects.size %}
+        {% assign next_project = projects[next_idx] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if prev_project or next_project %}
+    <div class="project-pager mt-5 pt-4">
+      {% if prev_project %}
+        <a href="{{ prev_project.url | relative_url }}" class="pager-card pager-prev">
+          <span class="pager-label"><i class="fas fa-arrow-left mr-1"></i> Previous Project</span>
+          <span class="pager-title">{{ prev_project.name }}</span>
+        </a>
+      {% else %}
+        <div></div>
+      {% endif %}
+      {% if next_project %}
+        <a href="{{ next_project.url | relative_url }}" class="pager-card pager-next">
+          <span class="pager-label">Next Project <i class="fas fa-arrow-right ml-1"></i></span>
+          <span class="pager-title">{{ next_project.name }}</span>
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
 </div>
 
-<!-- Additional Inline CSS specifically for projects -->
-<style>
-  [data-theme="dark"] .project-hero { background: rgba(255, 255, 255, 0.02) !important; border: 1px solid rgba(255, 255, 255, 0.05); }
-  [data-theme="light"] .project-hero { background: rgba(0, 0, 0, 0.02) !important; border: 1px solid rgba(0, 0, 0, 0.05); }
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const content = document.getElementById('projectContent');
+  const nav = document.getElementById('projectTocNav');
+  const sidebar = document.getElementById('projectTocSidebar');
+  if (!content || !nav) return;
 
-  /* Repo Button Theme Colors */
-  [data-theme="dark"] .btn-repo { color: #fff; border-color: rgba(255,255,255,0.5); background-color: transparent; transition: all 0.3s ease; }
-  [data-theme="dark"] .btn-repo:hover { color: #000 !important; background-color: #fff; border-color: #fff; }
+  const headings = content.querySelectorAll('h2');
+  if (headings.length < 2) {
+    if (sidebar) sidebar.style.display = 'none';
+    return;
+  }
+
+  headings.forEach(function (h, i) {
+    if (!h.id) {
+      h.id = 'section-' + i;
+    }
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    a.className = 'toc-link';
+    nav.appendChild(a);
+  });
+
+  const links = nav.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        links.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  headings.forEach(function (h) { observer.observe(h); });
+});
+</script>
+
+<style>
+  [data-theme="dark"] .project-hero { background: rgba(40, 42, 54, 0.45) !important; border: 1px solid rgba(255, 255, 255, 0.08); }
+  [data-theme="light"] .project-hero { background: rgba(0, 0, 0, 0.025) !important; border: 1px solid rgba(0, 0, 0, 0.06); }
+
+  .project-hero-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .project-hero-media {
+    max-height: 460px;
+    width: auto;
+    max-width: 100%;
+    border-radius: 14px;
+    object-fit: contain;
+    border: 1px solid rgba(150, 150, 150, 0.16);
+  }
+
+  [data-theme="dark"] .btn-repo { color: #fff; border: 1.5px solid rgba(255,255,255,0.45); background: transparent; padding: 8px 20px; transition: all 0.25s ease; }
+  [data-theme="dark"] .btn-repo:hover { color: #000 !important; background: #fff; border-color: #fff; }
   [data-theme="dark"] .btn-repo:hover i { color: #000 !important; }
-  [data-theme="light"] .btn-repo { color: #000; border-color: rgba(0,0,0,0.5); background-color: transparent; transition: all 0.3s ease; }
-  [data-theme="light"] .btn-repo:hover { color: #fff !important; background-color: #000; border-color: #000; }
+  [data-theme="light"] .btn-repo { color: #000; border: 1.5px solid rgba(0,0,0,0.45); background: transparent; padding: 8px 20px; transition: all 0.25s ease; }
+  [data-theme="light"] .btn-repo:hover { color: #fff !important; background: #000; border-color: #000; }
   [data-theme="light"] .btn-repo:hover i { color: #fff !important; }
 
-  /* Back button hover */
-  .back-button:hover { text-decoration: underline !important; opacity: 0.8; }
+  .back-button:hover { text-decoration: none !important; color: #29d6cd !important; }
 
-  /* Markdown Content Typography */
-  .project-content h1, .project-content h2, .project-content h3 { margin-top: 2.5rem; margin-bottom: 1.2rem; font-weight: 700; }
-  .project-content p { margin-bottom: 1.5rem; font-size: 1.15rem; line-height: 1.8; opacity: 0.9; }
-  .project-content img { width: 100%; max-width: 1000px; margin: 2rem auto; display: block; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-  .project-content ul, .project-content ol { margin-bottom: 1.5rem; font-size: 1.15rem; padding-left: 1.5rem; opacity: 0.9; }
-  .project-content li { margin-bottom: 0.5rem; }
+  .project-body-grid {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 991px) {
+    .project-body-grid { grid-template-columns: 1fr; }
+  }
+
+  .project-toc-sidebar {
+    position: sticky;
+    top: 24px;
+  }
+
+  .project-toc-card {
+    padding: 1.1rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(150, 150, 150, 0.14);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  [data-theme="dark"] .project-toc-card {
+    background: rgba(40, 42, 54, 0.4);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .project-toc-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-link {
+    display: block;
+    font-size: 0.85rem;
+    padding: 5px 0 5px 10px;
+    border-left: 2px solid transparent;
+    color: inherit;
+    opacity: 0.7;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+  }
+
+  .toc-link:hover,
+  .toc-link.active {
+    opacity: 1;
+    color: #29d6cd;
+    border-left-color: #29d6cd;
+  }
+
+  .project-content {
+    line-height: 1.78;
+    font-size: 1.04rem;
+  }
+
+  .project-content h2 {
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(41, 214, 205, 0.28);
+  }
+
+  .project-content h2:first-child { margin-top: 0; }
+
+  .project-content h3 {
+    margin-top: 1.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .project-content p { margin-bottom: 1.15rem; opacity: 0.9; }
+  .project-content ul, .project-content ol { margin-bottom: 1.25rem; padding-left: 1.4rem; opacity: 0.9; }
+  .project-content li { margin-bottom: 0.45rem; }
+
+  .project-content img {
+    width: auto;
+    max-width: 100%;
+    max-height: 480px;
+    margin: 1.75rem auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .project-content pre {
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(150, 150, 150, 0.18);
+  }
+
+  .project-pager {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    border-top: 1px solid rgba(150, 150, 150, 0.16);
+  }
+
+  @media (max-width: 768px) {
+    .project-pager { grid-template-columns: 1fr; }
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(150, 150, 150, 0.16);
+    text-decoration: none !important;
+    color: inherit;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  [data-theme="dark"] .pager-card {
+    background: rgba(40, 42, 54, 0.35);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .pager-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(41, 214, 205, 0.45);
+    color: inherit;
+  }
+
+  .pager-next { text-align: right; }
+
+  .pager-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #29d6cd;
+  }
+
+  .pager-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
 </style>

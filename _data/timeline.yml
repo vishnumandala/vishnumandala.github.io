@@ -1,31 +1,60 @@
 # Work Experience
 - title: Robotics Software Engineer
-  from: November 2025
+  company: Roboteon Inc.
+  location: San Jose, CA
+  from: Nov 2025
   to: Present
-  description: "<strong>Roboteon Inc.</strong> &middot; San Jose, CA<ul><li>Architected fault-tolerant, asynchronous Python, C++, and ROS microservices for real-time fleet-state sync, sensor ingestion, cross-vendor map alignment, localization recovery, traffic control, and collision avoidance.</li><li>Drove prototyping through customer delivery as the sole US robotics engineer, helping secure <strong>3 new clients</strong> through <strong>5 PoCs</strong>, multiple pilots, <strong>20+ demos</strong>, and trade shows.</li><li>Increased warehouse throughput (pallets/hr) by <strong>16%</strong> at a major beverage distributor via a hybrid layout of <strong>10 autonomous forklifts</strong> alongside manual ones, owning commissioning, UAT, operator training, and support.</li><li>Built a vendor-agnostic AMR orchestration layer unifying heterogeneous fleets (OTTO, MiR, OMRON, SEER) over ROS and REST APIs for centralized mission dispatch and fleet visibility.</li><li>Programmed FANUC CRX-10iA/L cobots and Yaskawa industrial arms (YRC1000 controller) with custom vision pipelines (Intel RealSense D435, Orbbec Gemini 435Le) for autonomous case/box picking and placement onto AMRs.</li><li>Integrated warehouse workcells and facility peripherals—connecting Allen-Bradley PLCs, conveyors, RTLS, pick-to-light systems, networking, and Zigbee/IoT door controllers.</li></ul>"
+  highlights:
+    - "Architected fault-tolerant, asynchronous Python, C++, and ROS microservices for real-time fleet-state sync, sensor ingestion, cross-vendor map alignment, localization recovery, traffic control, and collision avoidance."
+    - "Drove prototyping through customer delivery as the sole US robotics engineer, helping secure <strong>3 new clients</strong> through <strong>5 PoCs</strong>, multiple pilots, <strong>20+ demos</strong>, and trade shows."
+    - "Increased warehouse throughput (pallets/hr) by <strong>16%</strong> at a major beverage distributor via a hybrid layout of <strong>10 autonomous forklifts</strong> alongside manual ones, owning commissioning, UAT, operator training, and support."
+    - "Built a vendor-agnostic AMR orchestration layer unifying heterogeneous fleets (OTTO, MiR, OMRON, SEER) over ROS and REST APIs for centralized mission dispatch and fleet visibility."
+    - "Programmed FANUC CRX-10iA/L cobots and Yaskawa industrial arms (YRC1000 controller) with custom vision pipelines (Intel RealSense D435, Orbbec Gemini 435Le) for autonomous case/box picking and placement onto AMRs."
+    - "Integrated warehouse workcells and facility peripherals—connecting Allen-Bradley PLCs, conveyors, RTLS, pick-to-light systems, networking, and Zigbee/IoT door controllers."
+  tags: [Python, C++, ROS/ROS2, FANUC, Yaskawa, Allen-Bradley PLC, PostgreSQL, Redis, MQTT]
 
 - title: Systems Integration Engineer
-  from: August 2025
-  to: November 2025
-  description: "<strong>OTTO by Rockwell Automation</strong> &middot; Fort Wayne, IN<ul><li>Built AMR workflows and fleet maps for <strong>~100 robots</strong> across two plant deployments, optimizing fleet traffic flow.</li><li>Integrated AMRs with plant middleware (Nexia, automotive plant systems) via REST APIs; analyzed rosbag and RViz visualizations to debug fleet issues and tracked escalations through Jira.</li><li>Authored acceptance tests and built virtual fleet test servers (VRA) on AWS to validate updates before plant rollout.</li><li>Delivered Tier-3 support, troubleshooting runbooks, and on-site training for ~10 plant technicians to sustain AMR operations.</li></ul>"
+  company: OTTO by Rockwell Automation
+  location: Fort Wayne, IN
+  from: Aug 2025
+  to: Nov 2025
+  highlights:
+    - "Built AMR workflows and fleet maps for <strong>~100 robots</strong> across two plant deployments, optimizing fleet traffic flow."
+    - "Integrated AMRs with plant middleware (Nexia, automotive plant systems) via REST APIs; analyzed rosbag and RViz visualizations to debug fleet issues and tracked escalations through Jira."
+    - "Authored acceptance tests and built virtual fleet test servers (VRA) on AWS to validate updates before plant rollout."
+    - "Delivered Tier-3 support, troubleshooting runbooks, and on-site training for ~10 plant technicians to sustain AMR operations."
+  tags: [AMRs, REST APIs, rosbag, RViz, AWS, Jira]
 
 - title: Robotics Intern
-  from: March 2025
-  to: July 2025
-  description: "<strong>RoBuildX Inc.</strong> &middot; Remote<ul><li>Built parametric URDF/XACRO models, MoveIt2 pipelines (<strong>sub-10 mm</strong> Gazebo placement accuracy), ROS2 Gazebo sensor/actuator plugins, and automated trajectory/safety-interlock tests for an autonomous wall-panel placement robot.</li><li>Designed upper-rail gripper controls and payload kits for a <strong>500 kg payload AMR</strong>, fusing LiDAR, IMU, and AprilTag data with Nav2 planners for dynamic navigation.</li></ul>"
+  company: RoBuildX Inc.
+  location: Remote
+  from: Mar 2025
+  to: Jul 2025
+  highlights:
+    - "Built parametric URDF/XACRO models, MoveIt2 pipelines (<strong>sub-10 mm</strong> Gazebo placement accuracy), ROS2 Gazebo sensor/actuator plugins, and automated trajectory/safety-interlock tests for an autonomous wall-panel placement robot."
+    - "Designed upper-rail gripper controls and payload kits for a <strong>500 kg payload AMR</strong>, fusing LiDAR, IMU, and AprilTag data with Nav2 planners for dynamic navigation."
+  tags: [ROS2, MoveIt2, Nav2, Gazebo, URDF/XACRO, LiDAR]
 
 - title: Graduate Teaching Assistant
-  from: August 2023
-  to: December 2024
-  description: "<strong>Department of Mechanical Engineering, University of Maryland</strong> &middot; College Park, MD<br>Led hands-on SolidWorks and Autodesk Inventor labs for 600+ undergraduate students, mentoring CAD modeling and collaborating with faculty on coursework and grading."
+  company: University of Maryland — Dept. of Mechanical Engineering
+  location: College Park, MD
+  from: Aug 2023
+  to: Dec 2024
+  highlights:
+    - "Led hands-on SolidWorks and Autodesk Inventor labs for <strong>600+ undergraduate students</strong>, mentoring CAD modeling and collaborating with faculty on coursework and grading."
+  tags: [SolidWorks, Autodesk Inventor, Teaching]
 
 # Education
 - title: Master of Engineering in Robotics
-  from: January 2023
-  to: December 2024
-  description: "<strong>University of Maryland, College Park, MD</strong><br><strong>GPA:</strong> 3.91/4.0"
+  company: University of Maryland, College Park
+  location: "GPA: 3.91 / 4.0"
+  from: Jan 2023
+  to: Dec 2024
+  tags: [Perception, Motion Planning, Controls, Deep Learning, RL]
 
 - title: Bachelor of Technology in Mechanical Engineering (Mechatronics)
-  from: July 2018
-  to: July 2022
-  description: "<strong>Jawaharlal Nehru Technological University Hyderabad (MGIT), India</strong><br><strong>GPA:</strong> 7.84/10"
+  company: Jawaharlal Nehru Technological University Hyderabad (MGIT)
+  location: "GPA: 7.84 / 10"
+  from: Jul 2018
+  to: Jul 2022
+  tags: [Mechatronics, Kinematics, Automation, Embedded Systems]
