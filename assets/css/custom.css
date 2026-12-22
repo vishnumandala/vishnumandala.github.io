@@ -1246,3 +1246,112 @@ body.fade-out {
   width: 100%;
   margin: 0;
 }
+
+
+/* ==========================================================================
+   Card Image Aspect Fix, Dark-Mode Title Contrast & 2x2 Pro Tech Stack
+   ========================================================================== */
+
+/* Uniform thumbnail height so portrait GIFs/photos never stretch a card */
+.project.card .card-img-top {
+  height: 210px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Crisp card title & description contrast in dark and light modes */
+[data-theme="dark"] .project.card .card-title {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="light"] .project.card .card-title {
+  color: #111827 !important;
+}
+
+[data-theme="dark"] .project.card .card-text.text-muted {
+  color: rgba(226, 232, 240, 0.72) !important;
+}
+
+/* 2x2 Professional Tech Stack with always-visible labels + clean chips */
+.tech-section-2x2 .tech-category {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-section-2x2 .tech-category h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.tech-icons-labeled {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.tech-item-labeled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 56px;
+  transition: transform 0.25s ease;
+}
+
+.tech-item-labeled:hover {
+  transform: translateY(-3px);
+}
+
+.tech-item-labeled img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.tech-item-labeled span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.tech-subcopy {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-bottom: 1rem;
+}
+
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(150, 150, 150, 0.14);
+}
+
+.tech-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(3, 161, 224, 0.32);
+  color: rgb(3, 161, 224);
+  background: rgba(3, 161, 224, 0.06);
+}
+
+[data-theme="dark"] .tech-chip {
+  color: #29d6cd;
+  border-color: rgba(41, 214, 205, 0.32);
+  background: rgba(41, 214, 205, 0.08);
+}
+
+/* Override the earlier odd-last-child rule when using 4 balanced cards */
+.tech-section-2x2 .tech-category:last-child:nth-child(odd) {
+  grid-column: auto;
+  max-width: none;
+}

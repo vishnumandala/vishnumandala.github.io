@@ -2,7 +2,7 @@
 name: Agile Robotics for Industrial Automation Competition (ARIAC)
 tools: [ROS2, C++, YOLOv8, Gazebo, RViz, UR10e, AGV, MoveIt2, ARUCO]
 image: https://raw.githubusercontent.com/vishnumandala/Agile-Robotics-for-Industrial-Automation-Competition-ARIAC-Project/main/results/demo.gif
-description: NIST-compliant control system for six UR10e robots and AGVs in a warehouse environment with advanced part detection and fault-tolerant architecture.
+description: ROS2/C++ control stack coordinating UR10e arms and AGVs for automated kitting and assembly in NIST's simulated warehouse with YOLOv8 perception and fault recovery.
 github_url: https://github.com/vishnumandala/Agile-Robotics-for-Industrial-Automation-Competition-ARIAC-Project
 ---
 
