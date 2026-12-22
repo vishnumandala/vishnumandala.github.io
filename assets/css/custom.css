@@ -1546,3 +1546,73 @@ body.fade-out {
   width: 100%;
   margin: 0;
 }
+
+
+/* ==========================================================================
+   Restored Icon Glow, Smooth Scroll-Reveal & Pulsing Active Timeline Dot
+   ========================================================================== */
+
+/* Restore signature cyan radial glow behind every tech icon */
+.tech-item-labeled {
+  position: relative;
+  z-index: 1;
+}
+
+.tech-item-labeled::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 161, 224, 0.3), rgba(41, 214, 205, 0.22));
+  filter: blur(12px);
+  opacity: 0.45;
+  transform: translate(-50%, -50%) scale(0.95);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.tech-item-labeled:hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.tech-item-labeled img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.tech-item-labeled:hover img {
+  transform: translateY(-3px) scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(41, 214, 205, 0.45));
+}
+
+/* Smooth, jank-free scroll reveal animations (no refresh/scroll-up bugs) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pulsing cyan halo on current Roboteon timeline dot */
+@keyframes pulseCyanDot {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(41, 214, 205, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(41, 214, 205, 0.08);
+  }
+}
+
+.ct-marker-active {
+  animation: pulseCyanDot 2.4s ease-in-out infinite;
+}

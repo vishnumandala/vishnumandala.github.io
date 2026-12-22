@@ -2,20 +2,20 @@
 layout: default
 ---
 
-<div class="project-layout-container" style="max-width: 1180px; margin: 0 auto; padding: 20px;">
+<div class="container project-layout-container py-3">
 
   <!-- Back Button -->
-  <a href="{{ site.baseurl }}/projects/" class="back-button wow animated slideInDown" data-wow-delay="0.05s" style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-weight: 600;">
+  <a href="{{ site.baseurl }}/projects/" class="back-button" style="display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-weight: 600;">
     <i class="fas fa-arrow-left"></i> Back to Projects
   </a>
 
   <!-- Project Header Hero -->
-  <div class="project-hero" style="position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 32px;">
+  <div class="project-hero" style="position: relative; overflow: hidden; border-radius: 16px; margin-bottom: 28px;">
     {% if page.image %}
-      <div style="position: absolute; inset: 0; z-index: 1; filter: blur(45px); opacity: 0.25; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
+      <div style="position: absolute; inset: 0; z-index: 1; filter: blur(45px); opacity: 0.22; background-image: url('{{ page.image }}'); background-size: cover; background-position: center;"></div>
     {% endif %}
 
-    <div class="hero-content p-4 p-md-5 wow animated fadeIn" data-wow-delay="0.1s" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <div class="hero-content p-4 p-md-5" style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;">
       <h1 class="project-hero-title font-weight-bold mb-3">{{ page.name }}</h1>
 
       {% if page.description %}
@@ -44,8 +44,10 @@ layout: default
 
   <!-- Featured Media -->
   {% if page.image %}
-    <div class="featured-image-container mb-5 text-center wow animated fadeInUp" data-wow-delay="0.15s">
-      <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid project-hero-media shadow-lg">
+    <div class="featured-image-container mb-5">
+      <div class="project-media-frame">
+        <img src="{{ page.image }}" alt="{{ page.name }}" class="img-fluid project-hero-media">
+      </div>
     </div>
   {% endif %}
 
@@ -149,21 +151,53 @@ document.addEventListener('DOMContentLoaded', function () {
     word-break: break-word;
   }
 
-  .project-hero-media {
-    max-height: 460px;
-    width: auto;
-    max-width: 100%;
-    border-radius: 14px;
-    object-fit: contain;
-    border: 1px solid rgba(150, 150, 150, 0.16);
+  .project-media-frame {
+    width: 100%;
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(150, 150, 150, 0.14);
   }
 
-  [data-theme="dark"] .btn-repo { color: #fff; border: 1.5px solid rgba(255,255,255,0.45); background: transparent; padding: 8px 20px; transition: all 0.25s ease; }
-  [data-theme="dark"] .btn-repo:hover { color: #000 !important; background: #fff; border-color: #fff; }
-  [data-theme="dark"] .btn-repo:hover i { color: #000 !important; }
-  [data-theme="light"] .btn-repo { color: #000; border: 1.5px solid rgba(0,0,0,0.45); background: transparent; padding: 8px 20px; transition: all 0.25s ease; }
-  [data-theme="light"] .btn-repo:hover { color: #fff !important; background: #000; border-color: #000; }
-  [data-theme="light"] .btn-repo:hover i { color: #fff !important; }
+  [data-theme="dark"] .project-media-frame {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .project-hero-media {
+    max-height: 440px;
+    width: auto;
+    max-width: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  [data-theme="dark"] .btn-repo,
+  [data-theme="light"] .btn-repo {
+    color: inherit;
+    border: 1.5px solid rgba(41, 214, 205, 0.55);
+    background: transparent;
+    padding: 8px 22px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+  }
+
+  [data-theme="dark"] .btn-repo:hover,
+  [data-theme="light"] .btn-repo:hover {
+    color: #ffffff !important;
+    background: linear-gradient(to right, rgb(3, 161, 224), #29d6cd) !important;
+    border-color: transparent !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(41, 214, 205, 0.28);
+  }
+
+  [data-theme="dark"] .btn-repo:hover i,
+  [data-theme="light"] .btn-repo:hover i {
+    color: #ffffff !important;
+  }
 
   .back-button:hover { text-decoration: none !important; color: #29d6cd !important; }
 
