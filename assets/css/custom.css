@@ -1355,3 +1355,30 @@ body.fade-out {
   grid-column: auto;
   max-width: none;
 }
+
+
+/* Open, cardless 2x2 tech stack + crisp dark-mode icon contrast */
+.tech-section-2x2 .tech-category,
+[data-theme="dark"] .tech-section-2x2 .tech-category {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0.75rem 0.5rem;
+}
+
+.tech-section-2x2 .tech-category:hover {
+  transform: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .tech-item-labeled img[alt="ROS/ROS2"],
+[data-theme="dark"] .tech-item-labeled img[alt="Bash"] {
+  filter: brightness(0) invert(0.92);
+}
+
+[data-theme="dark"] .tech-item-labeled img[alt="AWS"] {
+  filter: brightness(1.6) contrast(1.15);
+}
